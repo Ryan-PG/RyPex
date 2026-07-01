@@ -1,4 +1,4 @@
-# Personal Financial Dashboard
+# Ry-FinPulse Personal Financial Dashboard
 
 A React + Vite personal finance dashboard designed for Cloudflare Pages with a Cloudflare D1 database.
 
