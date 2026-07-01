@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+/* Optional Local Vazirmatn Font Setup */
+@font-face {
+  font-family: 'VazirmatnLocal';
+  src: url('/public/assets/fonts/vazirmatn/Vazirmatn-Light.ttf') format('ttf');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'VazirmatnLocal';
+  src: url('/public/assets/fonts/vazirmatn/Vazirmatn-Regular.ttf') format('ttf');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'VazirmatnLocal';
+  src: url('/public/assets/fonts/vazirmatn/Vazirmatn-Medium.ttf') format('ttf');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'VazirmatnLocal';
+  src: url('/public/assets/fonts/vazirmatn/Vazirmatn-Bold.ttf') format('ttf');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "VazirmatnLocal", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Premium Linear Minimalist Color Palette */
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f4f4f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d8;
+  --color-neutral-400: #a1a1aa;
+  --color-neutral-500: #71717a;
+  --color-neutral-600: #52525b;
+  --color-neutral-700: #3f3f46;
+  --color-neutral-800: #27272a;
+  --color-neutral-900: #0a0a0c; /* Elevated cards */
+  --color-neutral-950: #050506; /* Base canvas */
+  --color-indigo-500: #5E6AD2; /* Primary Accent */
+  --color-indigo-600: #4d59c2;
+}
+
+/* Force Vazirmatn font for all texts when the language is Persian (fa) */
+html[lang="fa"], [lang="fa"], [lang="fa"] * {
+  --font-sans: "VazirmatnLocal", "Vazirmatn", sans-serif !important;
+  --font-mono: "VazirmatnLocal", "Vazirmatn", monospace !important;
+  font-family: "VazirmatnLocal", "Vazirmatn", sans-serif !important;
+}
+
+/* Custom fine-tuning for ultra-minimalist scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Linear aesthetic card with snappy transition */
+.linear-card {
+  background-color: #0a0a0c;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 1rem; /* rounded-2xl */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4), 
+              inset 0 1px 1px rgba(255, 255, 255, 0.03);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.linear-card:hover {
+  border-color: rgba(94, 106, 210, 0.4);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 
+              0 0 20px rgba(94, 106, 210, 0.05),
+              inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Grid & Blur Light Pools */
+.grid-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(30px, -45px) scale(1.15);
+  }
+}
+
+@keyframes float-slow-reverse {
+  0%, 100% {
+    transform: translate(0, 0) scale(1.1);
+  }
+  50% {
+    transform: translate(-40px, 30px) scale(0.9);
+  }
+}
+
+.animate-blob-1 {
+  animation: float-slow 18s infinite alternate ease-in-out;
+}
+
+.animate-blob-2 {
+  animation: float-slow-reverse 22s infinite alternate ease-in-out;
+}
+
+/* Headings with vertical gradient fills */
+.gradient-heading {
+  background: linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0.95) 40%, rgba(255, 255, 255, 0.6) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Snappy ease-out classes */
+.snappy-transition {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 250ms;
+}

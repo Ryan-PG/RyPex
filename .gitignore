@@ -1,0 +1,11 @@
+node_modules/
+build/
+dist/
+coverage/
+.wrangler/
+database.db
+.DS_Store
+*.log
+wrangler-dev.*.log
+.env*
+!.env.example
